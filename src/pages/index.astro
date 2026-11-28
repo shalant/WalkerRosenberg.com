@@ -29,9 +29,10 @@ const topics = [
           <p class="hint">Scroll &rarr;</p>
         </section>
 
-        {topics.map((t) => (
+        {topics.map((t, n) => (
           <>
             <div class="spike-gap" data-spike aria-hidden="true">
+              {n === 0 && <b class="color-box"></b>}
               <i></i><i></i>
             </div>
             <section class={`panel ${t.color}`} id={t.id} style={`--dy:${t.dy}px`}>
@@ -143,6 +144,33 @@ const topics = [
     height: 44px;
     background: var(--coral);
     clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  }
+
+  /* color box sitting on the tips of the first two spikes */
+  .spike-gap:has(.color-box) {
+    position: relative;
+    /* room for the box to overhang the spikes without covering the panels beside it */
+    margin-inline: 51px;
+  }
+  .color-box {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    translate: -50% 0;
+    width: 180px;
+    height: 180px;
+    animation: shift 60s linear infinite;
+  }
+  /* 8 colors, 7.5s each */
+  @keyframes shift {
+    0%, 100% { background: #19e6d0; }
+    12.5% { background: #3a86ff; }
+    25% { background: #8338ec; }
+    37.5% { background: #ff006e; }
+    50% { background: #ff6f61; }
+    62.5% { background: #fb8500; }
+    75% { background: #ffd60a; }
+    87.5% { background: #70e000; }
   }
 
   /* panels */
