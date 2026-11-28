@@ -36,6 +36,7 @@ const topics = [
                 <b class="color-box">
                   <i class="top left"></i><i class="top right"></i>
                   <i class="bottom left"></i><i class="bottom right"></i>
+                  <span class="eye"></span><span class="eye"></span>
                 </b>
               )}
               <i></i><i></i>
@@ -176,6 +177,17 @@ const topics = [
   .color-box .bottom { top: 100%; rotate: 180deg; }
   .color-box .left { left: 0; }
   .color-box .right { right: 0; }
+  /* angry eyes: black circles with the top sliced off, lowest toward the middle */
+  .eye {
+    position: absolute;
+    top: 48px;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: #000;
+  }
+  .eye:nth-of-type(1) { left: 24px; clip-path: polygon(0 5%, 100% 60%, 100% 100%, 0 100%); }
+  .eye:nth-of-type(2) { right: 24px; clip-path: polygon(0 60%, 100% 5%, 100% 100%, 0 100%); }
   /* 8 colors, 7.5s each */
   @keyframes shift {
     0%, 100% { background: #19e6d0; }
