@@ -32,7 +32,12 @@ const topics = [
         {topics.map((t, n) => (
           <>
             <div class="spike-gap" data-spike aria-hidden="true">
-              {n === 0 && <b class="color-box"></b>}
+              {n === 0 && (
+                <b class="color-box">
+                  <i class="top left"></i><i class="top right"></i>
+                  <i class="bottom left"></i><i class="bottom right"></i>
+                </b>
+              )}
               <i></i><i></i>
             </div>
             <section class={`panel ${t.color}`} id={t.id} style={`--dy:${t.dy}px`}>
@@ -165,6 +170,12 @@ const topics = [
   .spike-gap:has(.color-box) i {
     animation: shift 60s linear infinite;
   }
+  /* spikes on the box itself: size and color come from the spike rules above */
+  .color-box i { position: absolute; }
+  .color-box .top { bottom: 100%; }
+  .color-box .bottom { top: 100%; rotate: 180deg; }
+  .color-box .left { left: 0; }
+  .color-box .right { right: 0; }
   /* 8 colors, 7.5s each */
   @keyframes shift {
     0%, 100% { background: #19e6d0; }
