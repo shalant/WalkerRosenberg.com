@@ -161,9 +161,9 @@ const topics = [
     height: 180px;
     animation: shift 60s linear infinite;
   }
-  /* the spikes under the box run the same cycle, half a turn ahead */
+  /* the spikes under the box change color in step with it */
   .spike-gap:has(.color-box) i {
-    animation: shift 60s linear -30s infinite;
+    animation: shift 60s linear infinite;
   }
   /* 8 colors, 7.5s each */
   @keyframes shift {
