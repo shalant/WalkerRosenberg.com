@@ -1,14 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 
-// Placeholder text only. Nothing here is a confirmed fact about Walker:
-// he fills in real favorites after seeing the first build.
+// Walker's own answers (2026-11-27). Don't add facts he hasn't given.
 const topics = [
-  { id: 'geometry-dash', name: 'Geometry Dash', color: 'teal', dy: -30, line: 'Favorite level: ???', line2: 'Best attempt: ???' },
-  { id: 'soccer', name: 'Soccer', color: 'plain', dy: 40, line: 'Favorite team: ???', line2: 'Favorite player: ???' },
-  { id: 'basketball', name: 'Basketball', color: 'coral', dy: -20, line: 'Favorite team: ???', line2: 'Favorite player: ???' },
-  { id: 'bears', name: 'Chicago Bears', color: 'plain', dy: 30, line: 'Favorite player: ???', line2: 'Best game ever: ???' },
-  { id: 'food', name: 'Food', color: 'teal', dy: -30, line: 'Favorite meal: ???', line2: 'Never eating again: ???' },
+  { id: 'geometry-dash', name: 'Geometry Dash', color: 'teal', dy: -30, line: 'Favorite level: Sakupen Egg', line2: 'Best attempt: 50%' },
+  { id: 'soccer', name: 'Soccer', color: 'plain', dy: 40, line: "Favorite team: Alioto's Gift Shop", line2: 'Favorite player: Erling Haaland' },
+  { id: 'basketball', name: 'Basketball', color: 'coral', dy: -20, line: 'Favorite team: Chicago Bulls', line2: 'Favorite player: Anthony "Ant-Man" Edwards' },
+  { id: 'bears', name: 'Chicago Bears', color: 'plain', dy: 30, line: 'Favorite player: Caleb Williams', line2: 'Best game ever: the 2026 playoff win over the Green Bay Packers' },
+  { id: 'food', name: 'Food', color: 'teal', dy: -30, line: 'Favorite meal: brisket mac and cheese', line2: 'Never eating again: cranberry sauce' },
 ];
 ---
 <Base title="Walker Rosenberg">
@@ -38,7 +37,6 @@ const topics = [
               <h2>{t.name}</h2>
               <p>{t.line}</p>
               <p>{t.line2}</p>
-              <p class="todo">Walker fills this in.</p>
             </section>
           </>
         ))}
@@ -132,7 +130,8 @@ const topics = [
 
   .spike-gap {
     align-self: flex-end;
-    margin-bottom: calc(var(--ground) - 20px);
+    /* the track's bottom padding is already --ground + 20px, so pull back down to the floor line */
+    margin-bottom: -20px;
     display: flex;
     gap: 2px;
     flex: none;
@@ -157,12 +156,9 @@ const topics = [
   }
   .panel h2 { font-size: clamp(1.5rem, 5vw, 2.2rem); color: var(--ink); margin-bottom: 10px; }
   .panel p { margin: 4px 0; color: var(--muted); }
-  .panel .todo { margin-top: 14px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--coral); }
   .panel.teal { background: linear-gradient(160deg, #0f6e68, #0a3d44); border-color: var(--teal-d); }
   .panel.coral { background: linear-gradient(160deg, #a8443b, #5e2230); border-color: var(--coral-d); }
   .panel.teal p, .panel.coral p { color: #e9fbf8; }
-  .panel.teal .todo, .panel.coral .todo { color: #ffd9d4; }
-  .panel.coral .todo { color: #ffe9e6; }
 
   .intro { background: transparent; border: 0; clip-path: none; padding-left: 0; width: min(80vw, 560px); transform: none; }
   .intro h1 { font-size: clamp(2.6rem, 9vw, 5rem); line-height: 1; }
