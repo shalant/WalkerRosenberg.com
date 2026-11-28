@@ -146,7 +146,7 @@ const topics = [
     clip-path: polygon(50% 0, 100% 100%, 0 100%);
   }
 
-  /* color box sitting on the tips of the first two spikes */
+  /* color box floating above the first two spikes */
   .spike-gap:has(.color-box) {
     position: relative;
     /* room for the box to overhang the spikes without covering the panels beside it */
@@ -154,12 +154,16 @@ const topics = [
   }
   .color-box {
     position: absolute;
-    bottom: 100%;
+    bottom: calc(100% + 90px);
     left: 50%;
     translate: -50% 0;
     width: 180px;
     height: 180px;
     animation: shift 60s linear infinite;
+  }
+  /* the spikes under the box run the same cycle, half a turn ahead */
+  .spike-gap:has(.color-box) i {
+    animation: shift 60s linear -30s infinite;
   }
   /* 8 colors, 7.5s each */
   @keyframes shift {
