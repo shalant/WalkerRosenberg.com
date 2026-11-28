@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { CUBE_COLOR } from '../walker-controls.js';
 
 // Walker's own answers (2026-11-27). Don't add facts he hasn't given.
 const topics = [
@@ -11,7 +12,7 @@ const topics = [
 ];
 ---
 <Base title="Walker Rosenberg">
-  <div class="stage">
+  <div class="stage" style={`--cube:${CUBE_COLOR}`}>
     <header class="hud">
       <a class="logo" href="#start">Walker</a>
       <nav aria-label="Topics">
@@ -177,9 +178,9 @@ const topics = [
     bottom: var(--ground);
     width: 44px;
     height: 44px;
-    background: var(--teal);
+    background: var(--cube);
     border: 3px solid #eafffb;
-    box-shadow: 0 0 22px rgba(25, 230, 208, 0.55);
+    box-shadow: 0 0 22px color-mix(in srgb, var(--cube) 55%, transparent);
     display: grid;
     place-items: center;
     will-change: transform;
@@ -198,6 +199,8 @@ const topics = [
 </style>
 
 <script>
+  import { JUMP_HEIGHT, JUMP_WIDTH, JUMP_CURVE, SPIN_SPEED } from '../walker-controls.js';
+
   const level = document.getElementById('level') as HTMLElement;
   const track = document.getElementById('track') as HTMLElement;
   const cube = document.getElementById('cube') as HTMLElement;
@@ -217,9 +220,6 @@ const topics = [
     { passive: false },
   );
 
-  const JUMP_WIDTH = 120; // px either side of a spike where the cube is in the air
-  const JUMP_HEIGHT = 80;
-
   function update() {
     const max = level.scrollWidth - level.clientWidth;
     prog.style.width = (max > 0 ? (level.scrollLeft / max) * 100 : 0) + '%';
@@ -230,10 +230,10 @@ const topics = [
     let lift = 0;
     for (const s of spikes) {
       const d = Math.abs(cubeX - (s.offsetLeft + s.offsetWidth / 2));
-      const k = Math.max(0, 1 - (d / JUMP_WIDTH) ** 2);
+      const k = Math.max(0, 1 - (d / JUMP_WIDTH) ** JUMP_CURVE);
       lift = Math.max(lift, k * JUMP_HEIGHT);
     }
-    const spin = level.scrollLeft * 0.4;
+    const spin = level.scrollLeft * SPIN_SPEED;
     cube.style.transform = `translateY(${-lift}px) rotate(${spin}deg)`;
   }
 

@@ -9,7 +9,8 @@ Walker's website, built with him. Astro, hosted on GitHub Pages at https://shala
 - Added (2026-11-17): first build of the "The Run" layout (the pick for the first version) in `src/pages/index.astro` on branch `build-the-run`. A sideways-scrolling level: a teal cube runs along a floor and hops spikes as you scroll; one panel per topic. Panel text started as placeholders.
 - Added (2026-11-27): Walker's own favorites in all five panels, replacing the placeholders.
 - Fixed (2026-11-27): the spikes floated above the floor; they now sit on it.
-- Open: not yet viewed in a browser (the Chrome tool couldn't reach the local server). Build passes; look at it with `npm run dev` before showing Walker.
+- Added (2026-11-27): `src/walker-controls.js` (jump height, width, spin, curve, cube color) and `MISSIONS.md`, so Walker can start changing code himself.
+- Verified (2026-11-27): viewed in Chrome on the dev server; spikes sit on the floor and the cube jumps them. Not yet checked on a phone.
 - Open: confirm Walker likes The Run; the other four layouts are in the artifact if he changes his mind.
 - Open: topics to feature are Geometry Dash, soccer, basketball, Chicago Bears, and food. Only what's in the panels is confirmed, so don't invent other facts about him.
 - Open: add the site to `career-development/docs/SITE_OPS_REGISTRY.md` at launch.
